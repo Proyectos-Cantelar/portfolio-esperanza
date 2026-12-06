@@ -1,0 +1,6 @@
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

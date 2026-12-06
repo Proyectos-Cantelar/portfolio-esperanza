@@ -1,0 +1,119 @@
+# Portfolio actoral
+
+Sitio de una sola página, bilingüe y minimalista para un portfolio de actriz. Incluye portada con retrato, biografía, galería de fotos, bloque de vídeos y contacto. El cambio de idioma es solo CSS: dos radio buttons ocultos y etiquetas **ES / EN**. No hay JavaScript.
+
+## Verlo en local
+
+Abre `index.html` en el navegador. No hay dependencias ni paso de compilación.
+
+Si prefieres servirlo por HTTP:
+
+```bash
+python3 -m http.server 8000
+```
+
+y visita `http://localhost:8000`.
+
+## Cómo funciona el idioma
+
+Los dos radios están justo después de `<body>` en `index.html`:
+
+```html
+<input class="lang-radio" type="radio" name="lang" id="lang-es" checked />
+<input class="lang-radio" type="radio" name="lang" id="lang-en" />
+```
+
+Las etiquetas `ES` y `EN` son `<label for="lang-es">` y `<label for="lang-en">`. En `styles.css`, `#lang-en:checked ~ ... .lang-en { display: inline; }` muestra el inglés y oculta el español.
+
+Cada texto existe dos veces, uno al lado del otro:
+
+```html
+<span class="lang lang-es" lang="es">Ver fotografías</span>
+<span class="lang lang-en" lang="en">View photos</span>
+```
+
+Para editar contenidos, cambia esos pares en `index.html`. No hay `script.js`.
+
+El idioma por defecto es **español**. Sin JavaScript no se puede detectar el idioma del navegador ni recordar la elección al recargar.
+
+## Qué hay que cambiar
+
+- **Nombre:** ya está puesto como `Esperanza Escribano` en `index.html`, en la portada, el título y la descripción.
+- **Correo:** sustituye `correo@ejemplo.com` en `index.html` (aparece dos veces).
+- **Fotos:** reemplaza los SVG de `assets/` por tus imágenes y ajusta los `src` en `index.html`. Los `alt` son bilingües en un solo atributo.
+- **Vídeos:** ahora son marcadores. Sustituye cada `.video-card` por el vídeo real o por el iframe de Drive indicado abajo.
+
+## Vídeos
+
+Los vídeos pesados no deben subirse al repo: GitHub Pages tiene límites de almacenamiento y ancho de banda. Súbelos a Google Drive y compártelos con **Cualquier persona con el enlace**.
+
+Para incrustar un vídeo, cambia un `.video-card` por:
+
+```html
+<iframe
+  src="https://drive.google.com/file/d/TU_ID/preview"
+  width="100%"
+  height="315"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+></iframe>
+```
+
+El `TU_ID` es la parte larga entre `/d/` y `/preview` de la URL de compartir.
+
+## Publicar en GitHub Pages
+
+El sitio es HTML, CSS e imágenes estáticas, así que no hay build ni dependencias.
+
+1. Sube los cambios a `main`.
+2. En GitHub, entra en **Settings → Pages**.
+3. En **Build and deployment**, elige **Deploy from a branch**.
+4. Selecciona rama `main` y carpeta `/ (root)`.
+5. Guarda.
+
+La URL pública será:
+
+```text
+https://proyectos-cantelar.github.io/portfolio-esperanza/
+```
+
+Puedes comprobar antes en local con `python3 -m http.server 8000`.
+
+## Dominio propio
+
+Cuando tengas el dominio, hay que configurar dos sitios: el DNS del dominio y el archivo `CNAME` del repo.
+
+### 1. Archivo CNAME
+
+Crea un archivo llamado `CNAME` en la raíz del repo, sin extensión, con **una sola línea** y el dominio que quieras usar:
+
+```text
+www.tudominio.com
+```
+
+Si quieres usar el dominio desnudo, escribe `tudominio.com` en su lugar. No pongas `https://` ni barras finales.
+
+### 2. Registros DNS
+
+En el proveedor del dominio configura:
+
+- Para `www.tudominio.com`: un registro **CNAME** con valor `proyectos-cantelar.github.io.`
+- Para `tudominio.com` (dominio desnudo): registros **A** apuntando a estas cuatro IPs:
+
+```text
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+Puedes usar las dos opciones a la vez: A para el dominio desnudo y CNAME para `www`.
+
+### 3. GitHub Pages
+
+1. **Settings → Pages → Custom domain**.
+2. Pega el mismo dominio del archivo `CNAME`.
+3. Guarda y espera a que GitHub verifique el DNS.
+4. Marca **Enforce HTTPS** cuando esté disponible.
+
+La propagación DNS puede tardar desde unos minutos hasta varias horas. Mientras tanto, la URL de `github.io` sigue funcionando.

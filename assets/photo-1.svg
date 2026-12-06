@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" role="img" aria-label="Foto de muestra 1">
+  <rect width="1000" height="750" fill="#e9e2d7" />
+  <path d="M250 650V330a250 250 0 0 1 500 0v320z" fill="#cbbdae" />
+  <circle cx="500" cy="300" r="95" fill="#b7a795" opacity=".85" />
+  <rect x="0" y="650" width="1000" height="100" fill="#ded4c7" />
+  <text x="500" y="715" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="10" fill="#6f6255">FOTO 01</text>
+</svg>
