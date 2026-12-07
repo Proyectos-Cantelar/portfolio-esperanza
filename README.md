@@ -38,7 +38,8 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 
 ## Qué hay que cambiar
 
-- **Nombre:** ya está puesto como `Esperanza Escribano` en `index.html`, en la portada, el título y la descripción.
+- **Nombre y presentación:** ya están puestos como `Esperanza Escribano (spescribano)` en `index.html`, con el texto real en español e inglés.
+- **Retrato:** ya está integrado desde `assets/portrait-esperanza.png`. Si cambias la foto, sustituye ese archivo manteniendo el nombre o ajusta el `src` en `index.html`.
 - **Correo:** sustituye `correo@ejemplo.com` en `index.html` (aparece dos veces).
 - **Fotos:** reemplaza los SVG de `assets/` por tus imágenes y ajusta los `src` en `index.html`. Los `alt` son bilingües en un solo atributo.
 - **Vídeos:** ahora son marcadores. Sustituye cada `.video-card` por el vídeo real o por el iframe de Drive indicado abajo.
