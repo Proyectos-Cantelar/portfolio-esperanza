@@ -40,6 +40,7 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 
 - **Nombre y presentación:** ya están puestos como `Esperanza Escribano (spescribano)` en `index.html`, con el texto real en español e inglés.
 - **Retrato:** ya está integrado desde `assets/portrait-esperanza.jpg`. Si cambias la foto, sustituye ese archivo manteniendo el nombre o ajusta el `src` en `index.html`.
+- **Certificación:** aparece en los datos de “Sobre mí” como *Contenido UGC · Nickname Project Academy, 2026*. Si quieres mostrar además la imagen del certificado, se añade en esa misma sección.
 - **Correo:** ya está configurado como `esperanza.escribano@yahoo.com` en `index.html` (en el enlace visible y en el botón).
 - **Fotos:** reemplaza los SVG de `assets/` por tus imágenes y ajusta los `src` en `index.html`. Los `alt` son bilingües en un solo atributo. Todas las fotos van dentro de `.photo-shield`: una capa transparente evita el clic derecho de “Guardar imagen” y la pulsación larga en móvil. Es un disuasivo, no una protección: cualquiera puede hacer una captura de pantalla.
 - **Vídeos:** ahora son marcadores. Sustituye cada `.video-card` por el vídeo real o por el iframe de Drive indicado abajo.
