@@ -37,6 +37,27 @@ img {
   height: auto;
 }
 
+.photo-shield {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.photo-shield img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photo-shield::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 a {
   color: inherit;
   text-decoration: none;
