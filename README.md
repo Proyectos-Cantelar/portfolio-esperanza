@@ -1,6 +1,6 @@
 # Portfolio actoral
 
-Sitio de una sola página, bilingüe y minimalista para un portfolio de actriz. Incluye portada con retrato, biografía, galería de fotos, bloque de vídeos y contacto. El cambio de idioma es solo CSS: dos radio buttons ocultos y etiquetas **ES / EN**. No hay JavaScript.
+Sitio de una sola página, bilingüe y minimalista para un portfolio de actriz. Incluye portada con retrato, biografía, sección de equipo, bloque de vídeos y contacto. El cambio de idioma es solo CSS: dos radio buttons ocultos y etiquetas **ES / EN**. No hay JavaScript.
 
 ## Verlo en local
 
@@ -43,8 +43,9 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 - **Certificación:** aparece en los datos de “Sobre mí” como *Contenido UGC · Nickname Project Academy, 2026*, con la imagen del diploma al lado.
 - **Equipo:** sección `#equipo` con un rosco: la foto de Esperanza en el centro y cinco fotos alrededor (`assets/equipo/`). En escritorio se posicionan con `--angle` y `transform`; por debajo de 760 px pasan a una rejilla de dos columnas. Al pasar el ratón o enfocar con el teclado, cada foto muestra su nombre; en móvil el nombre queda visible debajo.
 - **Correo:** ya está configurado como `esperanza.escribano@yahoo.com` en `index.html` (en el enlace visible y en el botón).
-- **Fotos:** reemplaza los SVG de `assets/` por tus imágenes y ajusta los `src` en `index.html`. Los `alt` son bilingües en un solo atributo.
 - **Vídeos:** ahora son marcadores. Sustituye cada `.video-card` por el vídeo real o por el iframe de Drive indicado abajo.
+
+La galería de fotos de muestra se eliminó: de momento las únicas fotos del sitio son el retrato y las seis del equipo. Cuando haya material nuevo, se crea una sección `#fotos` con imágenes reales.
 
 ## Protección de las fotos y zoom
 
