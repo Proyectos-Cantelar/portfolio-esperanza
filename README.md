@@ -43,7 +43,7 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 - **Certificación:** aparece en los datos de “Sobre mí” como *Contenido UGC · Nickname Project Academy, 2026*, con la imagen del diploma al lado.
 - **Equipo:** sección `#equipo` con un rosco: la foto de Esperanza en el centro y cinco fotos alrededor (`assets/equipo/`). En escritorio se posicionan con `--angle` y `transform`; por debajo de 760 px pasan a una rejilla de dos columnas. Al pasar el ratón o enfocar con el teclado, cada foto muestra su nombre; en móvil el nombre queda visible debajo.
 - **Correo:** ya está configurado como `esperanza.escribano@yahoo.com` en `index.html` (en el enlace visible y en el botón).
-- **Vídeos:** cuatro Shorts de YouTube incrustados en vertical (9:16) con `iframe`, sin `autoplay`. La rejilla pasa de 4 a 2 y a 1 columna según el ancho. Cada tarjeta aparece una vez al entrar en pantalla mediante `reveal.js`.
+- **Vídeos:** cuatro Shorts de YouTube en vertical (9:16) con patrón *fachada*: al cargar solo se descarga una miniatura WebP (10–32 KB) y el `iframe` de YouTube se crea al pulsar el botón de play. La rejilla pasa de 4 a 2 y a 1 columna según el ancho.
 
 La galería de fotos de muestra se eliminó: de momento las únicas fotos del sitio son el retrato y las seis del equipo. Cuando haya material nuevo, se crea una sección `#fotos` con imágenes reales.
 
@@ -77,9 +77,32 @@ El zoom está bloqueado con `maximum-scale=1, user-scalable=no` en el `meta view
 
 ## Vídeos
 
-Los vídeos son Shorts de YouTube, así que no se sube ningún archivo de vídeo al repo. Cada tarjeta enlaza a `https://www.youtube.com/shorts/...` y se abre en pestaña nueva. Las miniaturas sí están en `assets/videos/` para que la página cargue rápido y no dependa de YouTube para mostrarlas.
+Los vídeos son Shorts de YouTube, así que no se sube ningún archivo de vídeo al repo.
 
-Para cambiar un Short, edita el `href` de su `.video-card` y sustituye la miniatura en `assets/videos/`. No añadas `autoplay`: las tarjetas solo enlazan, nunca reproducen dentro de la página.
+**No hay `iframe` en el HTML inicial.** Cada tarjeta muestra una miniatura WebP sacada de `assets/videos/` y, al pulsar play, `reveal.js` crea el `iframe` con `autoplay=1`. Es el patrón *fachada*: sin él, cada `iframe` descarga el reproductor completo de YouTube (≈732 KB de `base.js` más dependencias) y con cuatro vídeos la página pasa de 10 MB.
+
+Para añadir o cambiar un Short:
+
+1. Guarda la miniatura vertical en `assets/videos/<id>.webp`:
+
+```bash
+curl -s -o /tmp/t.jpg "https://i.ytimg.com/vi/<id>/oar2.jpg"
+convert /tmp/t.jpg -strip -resize 400x -quality 78 -define webp:method=6 assets/videos/<id>.webp
+```
+
+2. Añade una tarjeta en `index.html`:
+
+```html
+<figure class="video-card" data-video-id="<id>" data-start="0">
+  <button class="video-card__facade" type="button" aria-label="Reproducir: Título">
+    <img src="assets/videos/<id>.webp" alt="" width="400" height="711" loading="lazy" />
+    <span class="video-card__play" aria-hidden="true">…</span>
+  </button>
+  <figcaption>…</figcaption>
+</figure>
+```
+
+`data-start` indica en qué segundo empieza.
 
 Las tarjetas aparecen una sola vez al entrar en pantalla, con desplazamiento y escala. Lo hace `reveal.js` con `IntersectionObserver`: al primer cruce añade `is-visible` y deja de observar la tarjeta. Si el visitante vuelve a subir, no se invierte. El disparo usa `threshold: 0` con `rootMargin: "0px 0px -30% 0px"`, así que la tarjeta debe entrar un 30 % del alto de la ventana antes de animarse; si se disparara antes, la transición terminaría antes de que llegues a verla. Sin JavaScript las tarjetas se ven directamente, y se respeta `prefers-reduced-motion`.
 
