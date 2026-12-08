@@ -43,7 +43,7 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 - **Certificación:** aparece en los datos de “Sobre mí” como *Contenido UGC · Nickname Project Academy, 2026*, con la imagen del diploma al lado.
 - **Equipo:** sección `#equipo` con un rosco: la foto de Esperanza en el centro y cinco fotos alrededor (`assets/equipo/`). En escritorio se posicionan con `--angle` y `transform`; por debajo de 760 px pasan a una rejilla de dos columnas. Al pasar el ratón o enfocar con el teclado, cada foto muestra su nombre; en móvil el nombre queda visible debajo.
 - **Correo:** ya está configurado como `esperanza.escribano@yahoo.com` en `index.html` (en el enlace visible y en el botón).
-- **Vídeos:** ahora son marcadores. Sustituye cada `.video-card` por el vídeo real o por el iframe de Drive indicado abajo.
+- **Vídeos:** cuatro Shorts de YouTube integrados como tarjetas con miniatura local en `assets/videos/`. Cada tarjeta abre el Short en una pestaña nueva; no hay `iframe`, `video` ni reproducción automática. Aparecen progresivamente al hacer scroll con `animation-timeline: view()`; en navegadores sin soporte se muestran directamente.
 
 La galería de fotos de muestra se eliminó: de momento las únicas fotos del sitio son el retrato y las seis del equipo. Cuando haya material nuevo, se crea una sección `#fotos` con imágenes reales.
 
@@ -57,21 +57,11 @@ El zoom está bloqueado con `maximum-scale=1, user-scalable=no` en el `meta view
 
 ## Vídeos
 
-Los vídeos pesados no deben subirse al repo: GitHub Pages tiene límites de almacenamiento y ancho de banda. Súbelos a Google Drive y compártelos con **Cualquier persona con el enlace**.
+Los vídeos son Shorts de YouTube, así que no se sube ningún archivo de vídeo al repo. Cada tarjeta enlaza a `https://www.youtube.com/shorts/...` y se abre en pestaña nueva. Las miniaturas sí están en `assets/videos/` para que la página cargue rápido y no dependa de YouTube para mostrarlas.
 
-Para incrustar un vídeo, cambia un `.video-card` por:
+Para cambiar un Short, edita el `href` de su `.video-card` y sustituye la miniatura en `assets/videos/`. No añadas `autoplay`: las tarjetas solo enlazan, nunca reproducen dentro de la página.
 
-```html
-<iframe
-  src="https://drive.google.com/file/d/TU_ID/preview"
-  width="100%"
-  height="315"
-  allow="autoplay; fullscreen"
-  allowfullscreen
-></iframe>
-```
-
-El `TU_ID` es la parte larga entre `/d/` y `/preview` de la URL de compartir.
+Las tarjetas usan `animation-timeline: view()` para aparecer al entrar en pantalla. En navegadores que no soportan scroll-driven animations, `@supports` las muestra visibles desde el principio.
 
 ## Publicar en GitHub Pages
 

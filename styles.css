@@ -44,8 +44,7 @@ img {
   overflow: hidden;
 }
 
-.photo-shield img,
-.video-card__poster img {
+.photo-shield img {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
@@ -352,9 +351,9 @@ button {
 
 .about__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 512px);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: 2.5rem;
 }
 
 .about__main {
@@ -400,13 +399,12 @@ button {
 }
 
 .credentials {
-  align-self: center;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   width: 100%;
-  max-width: 100%;
-  margin: 0;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .credential {
@@ -564,35 +562,6 @@ button {
   text-transform: uppercase;
 }
 
-@media (min-width: 761px) {
-  .credentials {
-    gap: 1.25rem;
-    max-width: 960px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .about__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
-  }
-
-  .credentials {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    max-width: 640px;
-  }
-}
-
-@media (max-width: 1199px) {
-  .about__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about__main {
-    gap: 1.5rem;
-  }
-}
-
 @media (max-width: 1024px) {
   .kit__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -656,8 +625,24 @@ button {
 
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 560px) {
+  .video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 320px;
+  }
 }
 
 .video-card {
@@ -667,9 +652,28 @@ button {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--surface);
-  cursor: default;
+  cursor: pointer;
   text-align: left;
   transition: border-color 0.2s ease, transform 0.2s ease;
+  animation: reveal-card linear both;
+  animation-timeline: view();
+  animation-range: cover 0% cover 45%;
+}
+
+@supports not (animation-timeline: view()) {
+  .video-card {
+    animation: none;
+  }
+}
+
+@keyframes reveal-card {
+  from {
+    transform: translateY(56px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
 }
 
 .video-card:hover {
@@ -677,47 +681,23 @@ button {
   transform: translateY(-2px);
 }
 
-.video-card__poster {
+.video-card__frame {
   position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: var(--ink);
 }
 
-.video-card__poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.video-card:hover .video-card__poster img {
-  transform: scale(1.03);
-}
-
-.video-card__play {
+.video-card__frame iframe {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(29, 27, 24, 0.18);
-  color: #fff;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.play-icon {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  padding-left: 0.2rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
-  font-size: 0.9rem;
-  backdrop-filter: blur(2px);
-}
-
-.video-card__body {
+.video-card figcaption {
   display: block;
   padding: 1rem 1.1rem 1.2rem;
 }
