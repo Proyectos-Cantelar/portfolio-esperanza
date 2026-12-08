@@ -13,10 +13,8 @@ if (cards.length && "IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0, rootMargin: "0px 0px -30% 0px" }
   );
 
   cards.forEach((card) => observer.observe(card));
-
-  window.setTimeout(() => cards.forEach(reveal), 3000);
 }

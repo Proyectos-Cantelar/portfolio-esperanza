@@ -61,7 +61,7 @@ Los vídeos son Shorts de YouTube, así que no se sube ningún archivo de vídeo
 
 Para cambiar un Short, edita el `href` de su `.video-card` y sustituye la miniatura en `assets/videos/`. No añadas `autoplay`: las tarjetas solo enlazan, nunca reproducen dentro de la página.
 
-Las tarjetas aparecen una sola vez al entrar en pantalla, con desplazamiento y escala. Lo hace `reveal.js` con `IntersectionObserver`: al primer cruce añade `is-visible` y deja de observar la tarjeta. Si el visitante vuelve a subir, no se invierte. Sin JavaScript, o si el observer no llega a dispararse, las tarjetas se muestran visibles (hay un temporizador de seguridad de 3 s) y se respeta `prefers-reduced-motion`.
+Las tarjetas aparecen una sola vez al entrar en pantalla, con desplazamiento y escala. Lo hace `reveal.js` con `IntersectionObserver`: al primer cruce añade `is-visible` y deja de observar la tarjeta. Si el visitante vuelve a subir, no se invierte. El disparo usa `threshold: 0` con `rootMargin: "0px 0px -30% 0px"`, así que la tarjeta debe entrar un 30 % del alto de la ventana antes de animarse; si se disparara antes, la transición terminaría antes de que llegues a verla. Sin JavaScript las tarjetas se ven directamente, y se respeta `prefers-reduced-motion`.
 
 ## Publicar en GitHub Pages
 
