@@ -1,6 +1,6 @@
 # Portfolio actoral
 
-Sitio de una sola página, bilingüe y minimalista para un portfolio de actriz. Incluye portada con retrato, biografía, sección de equipo, bloque de vídeos y contacto. El cambio de idioma es solo CSS: dos radio buttons ocultos y etiquetas **ES / EN**. No hay JavaScript.
+Sitio de una sola página, bilingüe y minimalista para un portfolio de actriz. Incluye portada con retrato, biografía, sección de equipo, bloque de vídeos y contacto. El cambio de idioma es solo CSS: dos radio buttons ocultos y etiquetas **ES / EN**. El único JavaScript es `reveal.js`, unas líneas para animar las tarjetas de vídeo una sola vez.
 
 ## Verlo en local
 
@@ -43,7 +43,7 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 - **Certificación:** aparece en los datos de “Sobre mí” como *Contenido UGC · Nickname Project Academy, 2026*, con la imagen del diploma al lado.
 - **Equipo:** sección `#equipo` con un rosco: la foto de Esperanza en el centro y cinco fotos alrededor (`assets/equipo/`). En escritorio se posicionan con `--angle` y `transform`; por debajo de 760 px pasan a una rejilla de dos columnas. Al pasar el ratón o enfocar con el teclado, cada foto muestra su nombre; en móvil el nombre queda visible debajo.
 - **Correo:** ya está configurado como `esperanza.escribano@yahoo.com` en `index.html` (en el enlace visible y en el botón).
-- **Vídeos:** cuatro Shorts de YouTube integrados como tarjetas con miniatura local en `assets/videos/`. Cada tarjeta abre el Short en una pestaña nueva; no hay `iframe`, `video` ni reproducción automática. Aparecen progresivamente al hacer scroll con `animation-timeline: view()`; en navegadores sin soporte se muestran directamente.
+- **Vídeos:** cuatro Shorts de YouTube incrustados en vertical (9:16) con `iframe`, sin `autoplay`. La rejilla pasa de 4 a 2 y a 1 columna según el ancho. Cada tarjeta aparece una vez al entrar en pantalla mediante `reveal.js`.
 
 La galería de fotos de muestra se eliminó: de momento las únicas fotos del sitio son el retrato y las seis del equipo. Cuando haya material nuevo, se crea una sección `#fotos` con imágenes reales.
 
@@ -61,7 +61,7 @@ Los vídeos son Shorts de YouTube, así que no se sube ningún archivo de vídeo
 
 Para cambiar un Short, edita el `href` de su `.video-card` y sustituye la miniatura en `assets/videos/`. No añadas `autoplay`: las tarjetas solo enlazan, nunca reproducen dentro de la página.
 
-Las tarjetas usan `animation-timeline: view()` para aparecer al entrar en pantalla. En navegadores que no soportan scroll-driven animations, `@supports` las muestra visibles desde el principio.
+Las tarjetas aparecen una sola vez al entrar en pantalla, con desplazamiento y escala. Lo hace `reveal.js` con `IntersectionObserver`: al primer cruce añade `is-visible` y deja de observar la tarjeta. Si el visitante vuelve a subir, no se invierte. Sin JavaScript, o si el observer no llega a dispararse, las tarjetas se muestran visibles (hay un temporizador de seguridad de 3 s) y se respeta `prefers-reduced-motion`.
 
 ## Publicar en GitHub Pages
 
