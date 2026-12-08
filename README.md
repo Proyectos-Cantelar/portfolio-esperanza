@@ -39,13 +39,33 @@ El idioma por defecto es **español**. Sin JavaScript no se puede detectar el id
 ## Qué hay que cambiar
 
 - **Nombre y presentación:** ya están puestos como `Esperanza Escribano (spescribano)` en `index.html`, con el texto real en español e inglés.
-- **Retrato:** ya está integrado desde `assets/portrait-esperanza.jpg`. Si cambias la foto, sustituye ese archivo manteniendo el nombre o ajusta el `src` en `index.html`.
+- **Retrato:** ya está integrado desde `assets/portrait-esperanza.webp`. Si cambias la foto, sustituye ese archivo manteniendo el nombre o ajusta el `src` en `index.html`.
 - **Certificación:** aparece en los datos de “Sobre mí” como *Contenido UGC · Nickname Project Academy, 2026*, con la imagen del diploma al lado.
 - **Equipo:** sección `#equipo` con un rosco: la foto de Esperanza en el centro y cinco fotos alrededor (`assets/equipo/`). En escritorio se posicionan con `--angle` y `transform`; por debajo de 760 px pasan a una rejilla de dos columnas. Al pasar el ratón o enfocar con el teclado, cada foto muestra su nombre; en móvil el nombre queda visible debajo.
 - **Correo:** ya está configurado como `esperanza.escribano@yahoo.com` en `index.html` (en el enlace visible y en el botón).
 - **Vídeos:** cuatro Shorts de YouTube incrustados en vertical (9:16) con `iframe`, sin `autoplay`. La rejilla pasa de 4 a 2 y a 1 columna según el ancho. Cada tarjeta aparece una vez al entrar en pantalla mediante `reveal.js`.
 
 La galería de fotos de muestra se eliminó: de momento las únicas fotos del sitio son el retrato y las seis del equipo. Cuando haya material nuevo, se crea una sección `#fotos` con imágenes reales.
+
+## Imágenes
+
+Todas las imágenes están en **WebP** y redimensionadas al tamaño al que se muestran (2× para pantallas de alta densidad):
+
+| Archivo | Peso | Uso |
+| --- | --- | --- |
+| `assets/portrait-esperanza.webp` | 45 KB | Retrato de portada, 640 px de ancho |
+| `assets/certificado-ugc.webp` | 32 KB | Diploma UGC, 512 px |
+| `assets/certificado-marketing.webp` | 26 KB | Diploma Marketing 2.0, 512 px |
+| `assets/equipo/esperanza-equipo.webp` | 25 KB | Centro del rosco, 600 px |
+| `assets/equipo/*.webp` | 3–5 KB | Fotos del rosco, 400 px |
+
+Total de la carpeta `assets/`: **180 KB** (antes 872 KB). Las miniaturas de YouTube no se usan: los Shorts van por `iframe`.
+
+Si añades una foto nueva, conviértela antes de subirla:
+
+```bash
+convert foto.jpg -strip -resize 640x -quality 80 -define webp:method=6 foto.webp
+```
 
 ## Protección de las fotos y zoom
 
